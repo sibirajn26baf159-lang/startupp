@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOODGUARD AI – Measure, Predict, Prevent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f2e22;--mute:#52695e;--leaf:#12a06a;--leaf2:#0b7a50;--tom:#ff5a36;--tur:#ffc247;--card:rgba(255,255,255,.72);--line:rgba(15,46,34,.12);--lcd:#d5ecb9;
+--hd:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--bd:"Manrope","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font:400 16px/1.6 var(--bd);color:var(--ink);background:linear-gradient(135deg,#e4fbef 0%,#fff3df 55%,#ffe4dc 100%);background-attachment:fixed;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:380px;height:380px;background:#7be0ae;top:-80px;left:-80px}.b2{width:320px;height:320px;background:#ffc247;right:-60px;top:35%;animation-duration:22s}.b3{width:300px;height:300px;background:#ff9a7f;left:30%;bottom:-100px;animation-duration:26s}
+@keyframes drift{to{transform:translate(60px,-50px) scale(1.15)}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:10px;z-index:10;margin:10px auto 0;max-width:1080px;padding:0 10px}
+nav .in{display:flex;align-items:center;gap:6px;background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:8px 10px 8px 18px;overflow-x:auto;white-space:nowrap}
+.logo{font:800 18px var(--hd);margin-right:auto;color:var(--leaf2)}
+nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:7px 13px;border-radius:99px;transition:.2s}
+nav a:hover,nav a.on{background:var(--ink);color:#fff}
+h1,h2,h3{font-family:var(--hd);margin:0;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(40px,7vw,76px);font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--tom),var(--tur));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:8px}
+.lead{color:var(--mute);max-width:56ch;margin:0 0 24px;font-size:17px}
+section{padding:56px 0}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:50px 0 30px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 26px}
+.chips span{font:700 15px var(--hd);padding:9px 18px;border-radius:99px;background:#fff;border:1px solid var(--line);animation:pop .6s both}
+.chips span:nth-child(2){animation-delay:.25s}.chips span:nth-child(3){animation-delay:.5s}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(10px)}}
+.btn{font:700 15px var(--bd);border:0;border-radius:14px;padding:12px 20px;cursor:pointer;background:#fff;color:var(--ink);border:1px solid var(--line);transition:transform .15s,box-shadow .2s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,46,34,.15)}.btn:active{transform:scale(.97)}
+.btn.p{background:linear-gradient(135deg,var(--leaf),var(--leaf2));color:#fff;border:0}.btn.t{background:var(--tom);color:#fff;border:0}
+a.btn{text-decoration:none;display:inline-block}
+:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+.device{background:var(--card);backdrop-filter:blur(14px);border:1px solid #fff;border-radius:32px;padding:22px;box-shadow:0 24px 60px rgba(15,46,34,.18);position:relative}
+.ring{position:relative;width:210px;height:210px;margin:0 auto 10px}
+.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:14;stroke-linecap:round}
+.ring .tr{stroke:rgba(15,46,34,.1)}.ring .fg{stroke:url(#g);stroke-dasharray:440;stroke-dashoffset:440;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.lcd{position:absolute;inset:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--lcd);border-radius:50%;box-shadow:inset 0 3px 8px rgba(0,0,0,.2);font:800 28px var(--hd)}
+.lcd small{font:600 12px var(--bd);opacity:.7}
+.status{text-align:center;font-size:14px;font-weight:600;min-height:24px;color:var(--mute)}.status.ok{color:var(--leaf2)}
+.fl{position:absolute;font-size:30px;animation:bob 4s ease-in-out infinite}.f1{top:-16px;left:-10px}.f2{top:30%;right:-14px;animation-delay:1s}.f3{bottom:-14px;left:12%;animation-delay:2s}
+@keyframes bob{50%{transform:translateY(-12px) rotate(8deg)}}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.btns .btn{padding:9px 14px;font-size:14px}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:4px}
+input,select{font:600 15px var(--bd);color:var(--ink);width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+input[type=range]{padding:0;accent-color:var(--tom)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.card{background:var(--card);backdrop-filter:blur(12px);border:1px solid #fff;border-radius:22px;padding:22px;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 20px rgba(15,46,34,.07)}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(15,46,34,.14)}
+.card .ic{font-size:34px}.card h3{font-size:22px;margin:6px 0}.card p{margin:0;color:var(--mute);font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.big{font:800 40px var(--hd);letter-spacing:-.02em}.big small{font:600 14px var(--bd);color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bar{display:grid;grid-template-columns:84px 1fr 62px;gap:10px;align-items:center;margin:12px 0;font-weight:600;font-size:14px}
+.bar div{background:rgba(15,46,34,.08);border-radius:9px;height:16px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--tur),var(--tom));animation:grow 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{width:0!important}}
+.in-view .bar i{width:var(--w)}
+.tip{background:#fff;border-left:5px solid var(--tom);border-radius:0 14px 14px 0;padding:12px 16px;font-weight:600;font-size:15px;margin-top:10px}
+.rec{font:800 clamp(48px,8vw,72px) var(--hd);color:var(--leaf2);line-height:1}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.log{list-style:none;margin:10px 0 0;padding:0;max-height:160px;overflow:auto;font-size:14px;color:var(--mute)}.log li{padding:7px 0;border-bottom:1px dashed var(--line);animation:pop .4s both}
+.sw{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px;cursor:pointer}.sw input{width:22px;height:22px;accent-color:var(--leaf)}
+.guide{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.guide li{counter-increment:s;display:flex;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px 18px;border:1px solid #fff}
+.guide li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 16px var(--hd)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:14px;font-weight:600;transition:.4s;z-index:20;max-width:90vw}.toast.show{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.rv.in-view{opacity:1;transform:none}
+footer{text-align:center;padding:30px 20px;color:var(--mute);font-size:14px}
+.hero{position:relative;min-height:80vh;padding:70px 0 40px}
+.sky{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.sk{position:absolute;font-size:var(--s);animation:bob 5s ease-in-out infinite;animation-delay:var(--d);opacity:.9;filter:drop-shadow(0 8px 10px rgba(15,46,34,.2))}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-weight:700;font-size:14px;margin-bottom:18px;animation:pop .7s both}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 0 rgba(18,160,106,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(18,160,106,0)}100%{box-shadow:0 0 0 0 rgba(18,160,106,0)}}
+h1{font-size:clamp(44px,8vw,92px);line-height:.98}
+.w{display:inline-block;opacity:0;transform:translateY(46px) rotate(5deg);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.13s + .25s)}
+.w.g{background:linear-gradient(90deg,var(--tom),var(--tur));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+@keyframes rise{to{opacity:1;transform:none}}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.pills span{background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border:1px solid #fff;border-radius:14px;padding:9px 14px;font-weight:700;font-size:14px;animation:pop .6s both;animation-delay:1.3s}
+.pills span:nth-child(2){animation-delay:1.45s}.pills span:nth-child(3){animation-delay:1.6s}
+.btn.p{animation:shine 3s infinite;background-size:200% 100%}
+@keyframes shine{50%{box-shadow:0 0 0 8px rgba(18,160,106,.18)}}
+.cue{margin-top:34px;font-weight:700;font-size:14px;color:var(--mute);animation:bob 2s ease-in-out infinite}
+.device{animation:glow 3s ease-in-out infinite alternate;transition:transform .2s ease-out}
+@keyframes glow{from{box-shadow:0 24px 60px rgba(15,46,34,.18),0 0 0 0 rgba(255,194,71,.0)}to{box-shadow:0 24px 70px rgba(15,46,34,.22),0 0 70px 6px rgba(255,194,71,.45)}}
+.marq{overflow:hidden;background:var(--ink);color:#fff;border-radius:99px;padding:14px 0;margin:10px 0 30px;transform:rotate(-1deg)}
+.mt{display:inline-flex;gap:46px;white-space:nowrap;padding-left:46px;font:700 18px var(--hd);animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.w{opacity:1;transform:none}}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tag{display:inline-block;font:700 12px var(--bd);padding:4px 11px;border-radius:99px;background:var(--tur);color:var(--ink);margin-bottom:8px}
+.spec{width:100%;border-collapse:collapse}.spec td{padding:12px 8px;border-bottom:1px dashed var(--line);vertical-align:top}.spec td:first-child{font:700 16px var(--hd);width:34%;color:var(--leaf2)}
+details{background:var(--card);border:1px solid #fff;border-radius:16px;padding:16px 20px;margin-bottom:10px;transition:box-shadow .2s}
+details[open]{box-shadow:0 10px 26px rgba(15,46,34,.12)}summary{font:700 18px var(--hd);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";font-size:24px;color:var(--tom);transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}details p{margin:10px 0 0;color:var(--mute)}
+.band{background:var(--ink);color:#fff;border-radius:28px;padding:34px;text-align:center}.band h2{color:#fff}.band p{color:#bfe3d0;max-width:60ch;margin:8px auto 18px}
+@media(max-width:800px){.hero,.two,.steps,.grid3{grid-template-columns:1fr}.spec td:first-child{width:40%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.in-view .bar i{width:var(--w)}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<nav><div class="in"><span class="logo">🍃 FOODGUARD AI</span><a href="#about">About</a><a href="#hardware">Station</a><a href="#ai">AI</a><a href="#monitor">Live monitor</a><a href="#analysis">Analysis</a><a href="#predictor">Predictor</a><a href="#surplus">Surplus</a><a href="#savings">Savings</a><a href="#faq">FAQ</a></div></nav>
+
+<main class="wrap">
+<div class="hero">
+ <div class="sky" aria-hidden="true"><span class="sk" style="left:1%;top:4%;--s:46px;--d:0s">🍅</span><span class="sk" style="left:44%;top:0;--s:38px;--d:.8s">🥬</span><span class="sk" style="right:2%;top:6%;--s:50px;--d:1.6s">🍛</span><span class="sk" style="left:3%;bottom:8%;--s:42px;--d:2.4s">🌽</span><span class="sk" style="left:46%;bottom:2%;--s:44px;--d:1.2s">🍞</span><span class="sk" style="right:4%;bottom:4%;--s:40px;--d:2s">🥕</span></div>
+ <div>
+  <div class="badge"><i></i> Smart food waste prevention</div>
+  <h1><span class="w" style="--i:0">Cook</span> <span class="w" style="--i:1">what’s</span> <span class="w" style="--i:2">needed.</span><br><span class="w g" style="--i:3">Waste</span> <span class="w g" style="--i:4">nothing.</span></h1>
+  <div class="chips"><span>⚖️ Measure</span><span>🔮 Predict</span><span>🌱 Prevent</span></div>
+  <p class="lead">A smart weighing station in the canteen kitchen measures leftovers in real time, and AI tells the kitchen exactly how much to cook next.</p>
+  <div class="pills"><span>⚡ Live readings</span><span>🧠 Smart cooking plan</span><span>🤝 Surplus to partners</span></div>
+  <button class="btn p" onclick="autoDemo()">▶ Watch it work</button> <a class="btn" href="#predictor">See the predictor</a>
+  <div class="cue">Scroll to explore ↓</div>
+ </div>
+ <div class="device" id="monitor">
+  <span class="fl f1">🍚</span><span class="fl f2">🥕</span><span class="fl f3">🍛</span>
+  <div class="ring">
+   <svg width="210" height="210" viewBox="0 0 170 170"><defs><linearGradient id="g"><stop offset="0" stop-color="#ffc247"/><stop offset="1" stop-color="#12a06a"/></linearGradient></defs><circle class="tr" cx="85" cy="85" r="70" style="stroke-dasharray:none"/><circle class="fg" id="fg" cx="85" cy="85" r="70"/></svg>
+   <div class="lcd"><span id="disp">0.000</span><small id="cont">kg · no container</small></div>
+  </div>
+  <div class="status" id="stat">Tap “Place container” to start.</div>
+  <div class="row"><div><label for="dish">Dish being weighed</label><select id="dish"></select></div><div><label for="gram">Custom grams</label><input id="gram" type="number" min="1" placeholder="e.g. 250"></div></div>
+  <div class="btns"><button class="btn" onclick="place()">1. Place container</button><button class="btn t" onclick="tare()">2. TARE</button><button class="btn p" onclick="addG(500)">3. +500 g rice</button><button class="btn" onclick="addG(100)">+100 g</button><button class="btn" onclick="addG(+gram.value||0)">Add custom</button><button class="btn" onclick="clearScale()">Remove</button></div>
+ </div>
+</div>
+
+<div class="marq" aria-hidden="true"><div class="mt"><span>⚖️ Measure real waste</span><span>🔮 Predict tomorrow’s demand</span><span>🌱 Prevent waste before cooking</span><span>🤝 Share safe surplus</span><span>💰 Save food cost</span><span>⚖️ Measure real waste</span><span>🔮 Predict tomorrow’s demand</span><span>🌱 Prevent waste before cooking</span><span>🤝 Share safe surplus</span><span>💰 Save food cost</span></div></div>
+
+<section class="rv">
+ <h2>How FOODGUARD works</h2><p class="lead">Two connected products, one simple loop.</p>
+ <div class="steps">
+  <div class="card"><div class="ic">⚖️</div><h3>Smart Station</h3><p>An ESP32 and digital scale weigh leftover food and send each stable reading to the website.</p></div>
+  <div class="card"><div class="ic">🧠</div><h3>AI software</h3><p>Looks at attendance, past leftovers, day, dish popularity and shortages to recommend quantities.</p></div>
+  <div class="card"><div class="ic">🤝</div><h3>Prevention</h3><p>Safe surplus goes to food recovery partners, and savings are tracked automatically.</p></div>
+ </div>
+</section>
+
+<section id="about" class="rv">
+ <h2>The problem with guessing</h2><p class="lead">Most canteens decide how much to cook from habit. Nobody weighs what comes back, so the same mistakes repeat every day.</p>
+ <div class="g4">
+  <div class="card"><div class="ic">🎲</div><h3>Cooking by guesswork</h3><p>Quantities are based on memory and instinct, not on attendance or past data.</p></div>
+  <div class="card"><div class="ic">🗑️</div><h3>Leftovers go unmeasured</h3><p>Food is thrown away without a record of what it was, how much, or why.</p></div>
+  <div class="card"><div class="ic">😟</div><h3>Shortages and surplus</h3><p>Cook too little and students go hungry. Cook too much and good food is wasted.</p></div>
+  <div class="card"><div class="ic">💸</div><h3>Hidden costs</h3><p>Every kilogram wasted is money spent on ingredients, fuel and labour with nothing to show for it.</p></div>
+ </div>
+ <div class="band" style="margin-top:20px"><h2>Measure → Predict → Prevent</h2><p>FOODGUARD measures waste with real weights, predicts the next meal from that data, and prevents waste before the food is even cooked.</p></div>
+</section>
+
+<section id="hardware" class="rv">
+ <h2>Product A: the Smart Station</h2><p class="lead">A compact device installed at the kitchen’s waste-collection area. It weighs leftover food and sends the reading to the cloud.</p>
+ <div class="card"><table class="spec">
+  <tr><td>ESP32 controller</td><td>Reads the weight, drives the display and sends data over Wi-Fi to the website.</td></tr>
+  <tr><td>Digital scale platform</td><td>A kitchen scale base with a load cell that holds the container and measures to the gram.</td></tr>
+  <tr><td>Display</td><td>Shows the live reading on the device, for example 1.250 kg, so staff can check it at a glance.</td></tr>
+  <tr><td>TARE button</td><td>Resets the container’s own weight to zero so only the food is counted.</td></tr>
+  <tr><td>Cloud and website</td><td>Receives each stable reading and shows it in the Live Waste Monitor, analysis and savings.</td></tr>
+ </table></div>
+ <h3 style="margin:26px 0 12px;font-size:26px">How staff use it</h3>
+ <ol class="guide"><li>Put an empty container on the platform.</li><li>Press TARE to reset the container’s weight.</li><li>Add the leftover food.</li><li>The ESP32 reads the weight and the display shows it, for example 1.250 kg.</li><li>After the reading is stable, the data is sent to the website automatically.</li></ol>
+</section>
+
+<section id="ai" class="rv">
+ <h2>Product B: the AI that plans the next meal</h2><p class="lead">The software learns from every measured meal. For each prediction it looks at six things.</p>
+ <div class="g4">
+  <div class="card"><span class="tag">Input</span><h3>Expected attendance</h3><p>How many students are likely to eat the meal.</p></div>
+  <div class="card"><span class="tag">Input</span><h3>Previous consumption</h3><p>How much of the same meal was actually eaten before.</p></div>
+  <div class="card"><span class="tag">Input</span><h3>Day of the week</h3><p>Mondays, Fridays and weekends behave differently.</p></div>
+  <div class="card"><span class="tag">Input</span><h3>Menu and popularity</h3><p>Favourite dishes run out fast, others come back full.</p></div>
+  <div class="card"><span class="tag">Input</span><h3>Previous leftover</h3><p>Measured by the Smart Station, in kilograms.</p></div>
+  <div class="card"><span class="tag">Input</span><h3>Earlier shortages</h3><p>If food ran out yesterday, the plan adds a safety margin.</p></div>
+ </div>
+</section>
+
+<section class="rv">
+ <h2>Live Waste Monitor</h2><p class="lead">Readings from the station show up here the moment the weight is stable.</p>
+ <div class="grid3">
+  <div class="card"><div class="big"><span id="today">0.00</span> <small>kg today</small></div></div>
+  <div class="card"><div class="big"><span id="count">0</span> <small>readings sent</small></div></div>
+  <div class="card"><div class="big"><span id="meals">0</span> <small>meals’ worth</small></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><b>Reading history</b><ul class="log" id="log"><li>No readings yet. Use the station above.</li></ul></div>
+</section>
+
+<section id="analysis" class="rv">
+ <h2>AI Food Analysis</h2><p class="lead">Which dishes get wasted most often? Type in the waste yourself, or let the Smart Station send it. The chart updates instantly.</p>
+ <div class="card" style="margin-bottom:14px"><b>Add waste manually</b>
+  <div class="row"><div><label for="mdish">Dish name</label><input id="mdish" list="dl" placeholder="Choose or type a dish" autocomplete="off"><datalist id="dl"></datalist></div><div><label for="mkg">Waste (kg)</label><input id="mkg" type="number" min="0.1" step="0.1" placeholder="e.g. 2.5"></div></div>
+  <div class="btns" style="justify-content:flex-start"><button class="btn p" onclick="addManual()">Add waste</button><button class="btn" onclick="undoLast()">Undo last</button><button class="btn" onclick="resetData()">Reset to sample data</button></div>
+ </div>
+ <div class="card"><div id="bars"></div><div class="tip" id="top"></div></div>
+</section>
+
+<section id="predictor" class="rv">
+ <h2>Demand Predictor</h2><p class="lead">Slide the attendance and watch the recommended quantity change.</p>
+ <div class="two">
+  <div class="card">
+   <label for="att">Expected attendance: <b id="attv">400</b> students</label><input id="att" type="range" min="50" max="1000" step="10" value="400">
+   <div class="row"><div><label for="day">Day</label><select id="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div>
+   <div><label for="pd">Dish</label><select id="pd"></select></div>
+   <div><label for="lo">Last leftover (kg)</label><input id="lo" type="number" value="6" min="0" step=".5"></div>
+   <div><label for="lc">Last cooked (kg)</label><input id="lc" type="number" value="80" min="1"></div></div>
+   <label class="sw"><input type="checkbox" id="sh"> There was a shortage on the previous day</label>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;justify-content:center"><div style="font-weight:700;color:var(--mute)">Recommended to cook</div><div class="rec"><span id="rec">0</span> kg</div><div class="note" id="why"></div></div>
+ </div>
+ <p class="note">Demo factors only; a real system would learn them from canteen data.</p>
+</section>
+
+<section id="surplus" class="rv">
+ <h2>Surplus Food Alert</h2><p class="lead">Unserved, safe food can reach people who need it instead of the bin.</p>
+ <div class="two">
+  <div class="card"><div class="row"><div><label for="sk">Surplus (kg)</label><input id="sk" type="number" value="8" min="0" step=".5"></div><div><label for="sp">Recovery partner</label><select id="sp"><option>City Food Bank</option><option>Annadhanam Trust</option><option>Community Kitchen</option></select></div></div>
+   <label class="sw"><input type="checkbox" id="safe"> Food is safe: unserved, covered, and kept hot (above 60 °C) or chilled</label><br><button class="btn t" onclick="notify()">Notify partner</button></div>
+  <div class="card"><b>Sent alerts</b><ul class="log" id="alerts"><li>No alerts sent yet.</li></ul></div>
+ </div>
+</section>
+
+<section id="savings" class="rv">
+ <h2>Savings Dashboard</h2><p class="lead">This week’s measured waste against your usual baseline.</p>
+ <div class="row" style="max-width:520px"><div><label for="cost">Food cost per kg (₹)</label><input id="cost" type="number" value="55" min="0"></div><div><label for="base">Usual weekly waste (kg)</label><input id="base" type="number" value="80" min="1"></div></div>
+ <div class="grid3">
+  <div class="card"><div class="big"><span id="wk">0</span> <small>kg wasted this week</small></div></div>
+  <div class="card"><div class="big"><span id="red">0</span> <small>kg waste reduced</small></div></div>
+  <div class="card"><div class="big">₹<span id="sav">0</span> <small>cost saved</small></div></div>
+ </div>
+</section>
+
+<section class="rv">
+ <h2>Who benefits</h2><p class="lead">Less waste helps everyone connected to the canteen.</p>
+ <div class="g4">
+  <div class="card"><div class="ic">👩‍🍳</div><h3>Kitchen staff</h3><p>Clear cooking targets for every meal and less guesswork under pressure.</p></div>
+  <div class="card"><div class="ic">🎓</div><h3>Students</h3><p>Fewer shortages, so the dish they want is still there when they arrive.</p></div>
+  <div class="card"><div class="ic">🏫</div><h3>Management</h3><p>Real data on waste and money saved, ready for reports and decisions.</p></div>
+  <div class="card"><div class="ic">🌍</div><h3>Community and planet</h3><p>Safe surplus feeds people, and less food in the bin means a smaller footprint.</p></div>
+ </div>
+</section>
+
+<section class="rv">
+ <h2>From idea to working demo</h2><p class="lead">The project moves in three practical stages.</p>
+ <div class="steps">
+  <div class="card"><span class="tag">Stage 1</span><h3>Test with real weights</h3><p>Calibrate the scale using known weights and real cooked food such as rice.</p></div>
+  <div class="card"><span class="tag">Stage 2</span><h3>Collect canteen data</h3><p>Record a small amount of real leftover and attendance data to train the predictions.</p></div>
+  <div class="card"><span class="tag">Stage 3</span><h3>Run the live demo</h3><p>Show the station and website working together, end to end.</p></div>
+ </div>
+</section>
+
+<section id="faq" class="rv">
+ <h2>Questions and answers</h2><br>
+ <details><summary>How does the station know the weight of the food only?</summary><p>Staff place the empty container on the platform and press TARE. The scale resets to zero, so every reading afterwards is just the food.</p></details>
+ <details><summary>When is a reading sent to the website?</summary><p>Only after the weight is stable. This avoids sending half-poured or moving values, so the data stays accurate.</p></details>
+ <details><summary>What does the Demand Predictor recommend?</summary><p>A cooking quantity in kilograms for the next meal. It starts from attendance, day, dish popularity and past leftover, then adds a margin if there was a shortage before.</p></details>
+ <details><summary>What happens to safe surplus food?</summary><p>If the food is unserved, covered and kept at a safe temperature, staff can alert an authorised food recovery partner from the Surplus Food Alert page.</p></details>
+ <details><summary>Are the numbers on this page real?</summary><p>The scale and the weekly figures here are a demonstration. With the real Smart Station connected, the same pages show live canteen readings.</p></details>
+</section>
+
+<section class="rv">
+ <h2>Live demo in 4 steps</h2><br>
+ <ol class="guide"><li>Place an empty container on the station and press TARE.</li><li>Add 500 g of rice and watch the ring and the website show the same reading.</li><li>Enter attendance and meal details to get the cooking recommendation.</li><li>Change the attendance and see the recommendation update.</li></ol>
+</section>
+</main>
+<footer><b>🍃 FOODGUARD AI</b><br>Measure · Predict · Prevent. Smart food waste prevention and demand prediction for canteens.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const dishes={"Rice":{w:18.4,p:.20,pop:.95},"Sambar":{w:9.1,p:.15,pop:.90},"Chapati":{w:6.2,p:.12,pop:.85},"Veg curry":{w:7.5,p:.12,pop:.80},"Curd rice":{w:4.3,p:.18,pop:.70}};
+const dayF={Monday:.95,Tuesday:1,Wednesday:1,Thursday:1,Friday:.9,Saturday:.75};
+let gross=0,t0=0,sent=0,has=false,tm=null,total=0,n=0,na=0;
+const SAMPLE=JSON.stringify(dishes);let hist=[];
+function fillSel(){["dish","pd"].forEach(i=>{const s=$(i),v=s.value;s.innerHTML="";for(const d in dishes){const o=document.createElement("option");o.textContent=d;s.append(o)}if(dishes[v])s.value=v});
+ $("dl").innerHTML="";for(const d in dishes){const o=document.createElement("option");o.value=d;$("dl").append(o)}}
+fillSel();
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+const cur={};function tween(id,to,dec){const e=$(id),from=cur[id]||0;cur[id]=to;const s=performance.now();(function f(now){const k=Math.min(1,(now-s)/700),v=from+(to-from)*(1-Math.pow(1-k,3));e.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString("en-IN");if(k<1)requestAnimationFrame(f)})(s)}
+const net=()=>Math.max(0,gross-t0)/1000;
+function show(){const w=net();$("disp").textContent=w.toFixed(3);$("cont").textContent=has?"kg · container on":"kg · no container";$("fg").style.strokeDashoffset=440*(1-Math.min(w/3,1))}
+function sched(){clearTimeout(tm);$("stat").className="status";$("stat").textContent="Reading… hold steady";tm=setTimeout(send,1200)}
+function send(){const w=net(),d=w-sent;if(!has||d<=.0005){$("stat").textContent="Stable at "+w.toFixed(3)+" kg";return}
+ sent=w;total+=d;n++;dishes[$("dish").value].w+=d;hist.push({k:$("dish").value,w:d});$("stat").className="status ok";$("stat").textContent="✓ Stable. "+w.toFixed(3)+" kg sent to the website";toast("Reading sent: +"+d.toFixed(3)+" kg");
+ const li=document.createElement("li");li.textContent=new Date().toLocaleTimeString()+" · "+$("dish").value+" · +"+d.toFixed(3)+" kg";if(n==1)$("log").innerHTML="";$("log").prepend(li);render()}
+function place(){has=true;gross=420;t0=0;sent=0;show();$("stat").textContent="Container detected. Now press TARE."}
+function tare(){if(!has){toast("Place a container first");return}t0=gross;sent=0;show();$("stat").textContent="Tared to zero. Add leftover food."}
+function addG(g){if(!has)place();if(!g)return;gross+=g;show();sched()}
+function clearScale(){has=false;gross=0;t0=0;sent=0;clearTimeout(tm);show();$("stat").textContent="Container removed."}
+function render(){tween("today",total,2);tween("count",n);tween("meals",total/.4);
+ const e=Object.entries(dishes).sort((a,b)=>b[1].w-a[1].w),mx=e[0][1].w||1;
+ $("bars").innerHTML="";e.forEach(([k,v])=>{const r=document.createElement("div");r.className="bar";r.innerHTML="<span></span><div><i></i></div><span></span>";r.children[0].textContent=k;r.querySelector("i").style.width=Math.max(2,v.w/mx*100)+"%";r.children[2].textContent=v.w.toFixed(1)+" kg";$("bars").append(r)});
+ $("top").textContent="💡 "+e[0][0]+" is wasted most ("+e[0][1].w.toFixed(1)+" kg this week). Cook it in smaller batches and refill only when demand is clear.";
+ predict();savings()}
+function predict(){$("attv").textContent=$("att").value;const d=dishes[$("pd").value],a=+$("att").value,f=dayF[$("day").value],r=Math.min(.25,(+$("lo").value/(+$("lc").value||1))*.5),s=$("sh").checked?1.1:1,v=a*d.p*d.pop*f*(1-r)*s;
+ tween("rec",v,1);$("why").textContent=a+" students × "+d.p+" kg portion × "+d.pop+" popularity × "+f+" day factor"+(r>0?", trimmed "+Math.round(r*100)+"% for past leftover":"")+(s>1?", +10% after a shortage":"")}
+function savings(){const w=Object.values(dishes).reduce((s,v)=>s+v.w,0),r=Math.max(0,(+$("base").value||0)-w);tween("wk",w,1);tween("red",r,1);tween("sav",r*(+$("cost").value||0))}
+function notify(){if(!$("safe").checked){toast("Confirm the food is safe first");return}
+ if(!na)$("alerts").innerHTML="";na++;const li=document.createElement("li");li.textContent=new Date().toLocaleTimeString()+" · "+$("sk").value+" kg sent to "+$("sp").value;$("alerts").prepend(li);toast("Alert sent to "+$("sp").value)}
+["att","day","pd","lo","lc","sh"].forEach(i=>$(i).addEventListener("input",predict));["cost","base"].forEach(i=>$(i).addEventListener("input",savings));
+const io="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add("in-view")}),{threshold:.15}):null;
+document.querySelectorAll(".rv").forEach(s=>io?io.observe(s):s.classList.add("in-view"));
+const links=[...document.querySelectorAll("nav a")];const so=io&&new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+x.target.id))}),{threshold:.4});
+if(so)["about","hardware","ai","monitor","analysis","predictor","surplus","savings","faq"].forEach(i=>so.observe($(i)));
+function addManual(){const nm=$("mdish").value.trim(),kg=parseFloat($("mkg").value);
+ if(!nm){toast("Enter a dish name");return}if(!(kg>0)){toast("Enter the waste in kg");return}
+ const key=Object.keys(dishes).find(k=>k.toLowerCase()==nm.toLowerCase())||nm;
+ if(!dishes[key]){dishes[key]={w:0,p:.15,pop:.8};fillSel()}
+ dishes[key].w+=kg;total+=kg;n++;hist.push({k:key,w:kg});
+ const li=document.createElement("li");li.textContent=new Date().toLocaleTimeString()+" · "+key+" · +"+kg.toFixed(2)+" kg (manual)";if(n==1)$("log").innerHTML="";$("log").prepend(li);
+ $("mkg").value="";toast(kg.toFixed(2)+" kg added to "+key);render()}
+function undoLast(){if(!hist.length){toast("Nothing to undo");return}const h=hist.pop();
+ dishes[h.k].w=Math.max(0,dishes[h.k].w-h.w);total=Math.max(0,total-h.w);n=Math.max(0,n-1);
+ if(!JSON.parse(SAMPLE)[h.k]&&dishes[h.k].w<.0005){delete dishes[h.k];fillSel()}
+ const L=$("log");if(L.firstChild)L.removeChild(L.firstChild);if(!L.firstChild)L.innerHTML="<li>No readings yet.</li>";toast("Last entry removed");render()}
+function resetData(){Object.keys(dishes).forEach(k=>delete dishes[k]);Object.assign(dishes,JSON.parse(SAMPLE));hist=[];total=0;n=0;
+ $("log").innerHTML="<li>No readings yet.</li>";fillSel();toast("Back to sample data");render()}
+function autoDemo(){clearScale();$("monitor").scrollIntoView({behavior:"smooth",block:"center"});toast("Watch the gauge fill up");setTimeout(place,700);setTimeout(tare,1900);setTimeout(()=>addG(500),3100);setTimeout(()=>addG(250),5000)}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&matchMedia("(hover:hover)").matches){const dv=document.querySelector(".device"),sk=[...document.querySelectorAll(".sk")];
+ document.addEventListener("mousemove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;dv.style.transform="perspective(900px) rotateY("+x*9+"deg) rotateX("+-y*9+"deg)";sk.forEach((s,i)=>s.style.translate=x*(24+i*9)+"px "+y*(24+i*9)+"px")})}
+show();render();
+</script>
+</body>
+</html>
